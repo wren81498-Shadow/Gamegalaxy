@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10102b">
+<title>GameGalaxy — Space Adventure</title>
+<style>
+:root{--ink:#f8f7ff;--panel:#17183d;--pink:#ff4fc8;--cyan:#46e6ff;--yellow:#ffe66d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 10%,#45206e 0,transparent 30%),radial-gradient(circle at 90% 20%,#124d70 0,transparent 27%),linear-gradient(145deg,#0b0b24,#19103c 60%,#081d38)}
+header{padding:24px 16px 12px;text-align:center}
+.logo{font-size:clamp(2rem,7vw,3.5rem);font-weight:950;letter-spacing:-2px;background:linear-gradient(90deg,#ff5c9a,#ffca5c,#71f5a5,#4edbff,#b78cff);background-clip:text;color:transparent}
+.tag{margin:4px 0 0;color:#d9d7ff}
+main{width:min(960px,94vw);margin:12px auto 40px}
+.panel{background:#141638dc;border:1px solid #ffffff24;border-radius:22px;padding:16px;box-shadow:0 18px 60px #0006}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.25rem;margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#ffffff12;border:1px solid #ffffff1c;border-radius:12px;padding:8px 12px;font-weight:700}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#080b27;border:1px solid #ffffff24;touch-action:none}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+button{border:0;border-radius:14px;padding:11px 17px;font:700 1rem system-ui;cursor:pointer;color:#10102b;background:linear-gradient(100deg,#ff75c8,#ffe66d,#66f2c2);box-shadow:0 5px 18px #0003}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button.secondary{color:#fff;background:#ffffff18;border:1px solid #ffffff30;box-shadow:none}
+.touch{min-width:54px;font-size:1.2rem}
+.help{color:#d5d4ef;line-height:1.55;font-size:.95rem;margin:12px 4px 0}
+footer{text-align:center;color:#bdb9df;font-size:.85rem;margin:16px}
+@media(max-width:560px){.panel{padding:10px}.topline{align-items:flex-start}.stat{padding:7px 9px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ GameGalaxy ✦</div>
+  <p class="tag">A little universe of big adventures</p>
+</header>
+<main>
+<section class="panel" aria-label="Space adventure game">
+  <div class="topline">
+    <h1>🚀 Star Collector</h1>
+    <div class="stats">
+      <div class="stat">⭐ Score: <span id="score">0</span></div>
+      <div class="stat">💖 Lives: <span id="lives">3</span></div>
+    </div>
+  </div>
+  <canvas id="game" width="960" height="540" aria-label="Space game. Move your ship to collect stars and avoid asteroids."></canvas>
+  <div class="controls">
+    <button id="start">Start game</button>
+    <button class="secondary" id="left" aria-label="Move left">⬅️</button>
+    <button class="secondary" id="up" aria-label="Move up">⬆️</button>
+    <button class="secondary" id="down" aria-label="Move down">⬇️</button>
+    <button class="secondary" id="right" aria-label="Move right">➡️</button>
+    <button class="secondary" id="restart">Restart</button>
+  </div>
+  <p class="help"><b>Mission:</b> Collect glowing stars ⭐ and avoid the drifting asteroids ☄️. Use arrow keys or WASD on a computer, or the direction buttons on a phone. Collect 10 stars to win!</p>
+  <p class="help" id="message" role="status">Press “Start game” when you're ready for launch.</p>
+</section>
+<footer>GameGalaxy • Made for fun • No sign-in or downloads needed</footer>
+</main>
+<script>
+(() => {
+ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),message=document.getElementById('message');
+ const W=canvas.width,H=canvas.height;
+ let ship,stars,rocks,score,lives,running,ended,keys={},last=0,spawn=0,starsBg=[];
+ for(let i=0;i<95;i++)starsBg.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,a:Math.random()*.7+.2});
+ function reset(){ship={x:W/2,y:H-85,r:19,speed:5.2,flash:0};stars=[];rocks=[];score=0;lives=3;running=false;ended=false;spawn=0;scoreEl.textContent=score;livesEl.textContent=lives;message.textContent='Press “Start game” when you are ready for launch.';draw()}
+ function start(){if(ended)reset();running=true;message.textContent='Good luck, space explorer!';last=performance.now();requestAnimationFrame(loop)}
+ function addStar(){stars.push({x:35+Math.random()*(W-70),y:-20,r:10,vy:2.1+Math.random()*1.3,spin:Math.random()*6})}
+ function addRock(){rocks.push({x:25+Math.random()*(W-50),y:-35,r:17+Math.random()*13,vy:2.1+Math.random()*1.8,vx:(Math.random()-.5)*1.2,rot:Math.random()*6,vr:(Math.random()-.5)*.05})}
+ function hit(a,b){return Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r}
+ function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67,2);last=t;update(dt);draw();if(running)requestAnimationFrame(loop)}
+ function update(dt){
+   let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+   if(dx&&dy){dx*=.707;dy*=.707}
+   ship.x=Math.max(25,Math.min(W-25,ship.x+dx*ship.speed*dt));ship.y=Math.max(35,Math.min(H-30,ship.y+dy*ship.speed*dt));
+   spawn+=dt;if(spawn>30){addStar();if(Math.random()<.78)addRock();spawn=0}
+   for(let s of stars){s.y+=s.vy*dt;s.spin+=.04*dt}
+   for(let r of rocks){r.y+=r.vy*dt;r.x+=r.vx*dt;r.rot+=r.vr*dt;if(r.x<r.r||r.x>W-r.r)r.vx*=-1}
+   stars=stars.filter(s=>{if(hit(ship,s)){score++;scoreEl.textContent=score;if(score>=10){win();return false}return false}return s.y<H+30});
+   rocks=rocks.filter(r=>{if(hit(ship,r)){lives--;livesEl.textContent=lives;ship.flash=18;if(lives<=0){finish();return false}return false}return r.y<H+50});
+   if(ship.flash>0)ship.flash-=dt;
+ }
+ function starPath(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
+ function draw(){
+   let g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#080b27');g.addColorStop(.5,'#17134a');g.addColorStop(1,'#07314a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+   starsBg.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+   // distant rainbow nebula
+   let ng=ctx.createRadialGradient(230,170,10,230,170,230);ng.addColorStop(0,'#a84dff22');ng.addColorStop(1,'#a84dff00');ctx.fillStyle=ng;ctx.fillRect(0,0,W,H);
+   stars.forEach(s=>{ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.spin);starPath(0,0,s.r);ctx.fillStyle='#ffe66d';ctx.shadowColor='#ffe66d';ctx.shadowBlur=18;ctx.fill();ctx.restore()});
+   rocks.forEach(r=>{ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);ctx.fillStyle='#9b7a91';ctx.strokeStyle='#f4a6c8';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<9;i++){let a=i*Math.PI*2/9,rr=r.r*(.78+(i%3)*.1);ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()});
+   ctx.save();ctx.translate(ship.x,ship.y);if(ship.flash>0&&Math.floor(ship.flash/3)%2===0)ctx.globalAlpha=.3;
+   ctx.fillStyle='#ff9d45';ctx.beginPath();ctx.moveTo(-8,16);ctx.lineTo(0,34+Math.random()*7);ctx.lineTo(8,16);ctx.fill();
+   let sg=ctx.createLinearGradient(-18,-20,18,20);sg.addColorStop(0,'#5df3ff');sg.addColorStop(.5,'#bd8cff');sg.addColorStop(1,'#ff68bf');
+   ctx.fillStyle=sg;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-24);ctx.quadraticCurveTo(18,-4,15,17);ctx.lineTo(-15,17);ctx.quadraticCurveTo(-18,-4,0,-24);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-3,5,8,0,0,Math.PI*2);ctx.fill();ctx.restore();
+   if(!running){ctx.fillStyle='#ffffffd9';ctx.textAlign='center';ctx.font='bold 30px system-ui';ctx.fillText(ended?(score>=10?'YOU WIN!':'MISSION OVER'):'READY FOR TAKEOFF?',W/2,H/2);ctx.font='17px system-ui';ctx.fillText(ended?'Press Restart to play again':'Collect 10 stars and dodge the asteroids',W/2,H/2+34)}
+ }
+ function finish(){running=false;ended=true;message.textContent='Mission over! You collected '+score+' star'+(score===1?'':'s')+'. Press Restart to try again.';draw()}
+ function win(){running=false;ended=true;message.textContent='Amazing! You collected 10 stars and completed your adventure!';draw()}
+ document.getElementById('start').addEventListener('click',start);
+ document.getElementById('restart').addEventListener('click',()=>{reset();start()});
+ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(!running&&e.key===' ')start()});
+ window.addEventListener('keyup',e=>keys[e.key]=false);
+ function bind(id,key){let b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+ bind('left','ArrowLeft');bind('right','ArrowRight');bind('up','ArrowUp');bind('down','ArrowDown');
+ reset();
+})();
+</script>
+</body>
+</html>
