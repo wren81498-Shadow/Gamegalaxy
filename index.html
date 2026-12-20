@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b22">
+<meta name="description" content="Enter GameGalaxy — a colourful universe of fun browser games.">
+<title>GameGalaxy | Play Beyond the Stars</title>
+<style>
+:root{--bg:#090b22;--panel:#151938;--muted:#b9c1e8;--white:#fff;--pink:#ff4fc8;--blue:#55d8ff;--yellow:#ffe36e;--purple:#9b70ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#30205f 0,transparent 32%),radial-gradient(ellipse at 90% 20%,#123a65 0,transparent 28%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:18px}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:.3px}.logo span{background:linear-gradient(90deg,#ff5f9e,#ffc857,#66e6c4,#6db8ff,#c18aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:22px;color:#dce2ff;font-size:.95rem}nav a:hover{color:var(--yellow)}
+.hero{text-align:center;padding:74px 0 58px;position:relative}.eyebrow{display:inline-block;border:1px solid #ffffff35;background:#ffffff0c;border-radius:99px;padding:8px 14px;color:#d9dcff;font-size:.85rem}
+h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:1.02;margin:22px auto 16px;max-width:850px;letter-spacing:-2px}.rainbow{background:linear-gradient(90deg,#ff70b7,#ffcf62,#7ee6c5,#6ccaff,#b88aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.08rem;line-height:1.7}.primary{display:inline-block;margin-top:28px;padding:14px 25px;border-radius:14px;background:linear-gradient(100deg,#ff4fc8,#8268ff);font-weight:800;box-shadow:0 10px 35px #9b55ff45;transition:transform .2s}.primary:hover{transform:translateY(-3px)}
+.stars{font-size:1.6rem;letter-spacing:18px;color:#ffe36e;margin-top:32px;opacity:.85}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 18px}.section-head h2{font-size:1.65rem;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.game{background:linear-gradient(150deg,#20264d,#121630);border:1px solid #ffffff16;border-radius:22px;padding:20px;min-height:235px;display:flex;flex-direction:column;overflow:hidden;position:relative}.game:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;top:-60px;background:#9b70ff22}.art{height:95px;display:grid;place-items:center;font-size:3.7rem}.game h3{margin:12px 0 5px;font-size:1.15rem}.game p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0 0 16px}.play{margin-top:auto;display:inline-block;width:max-content;border-radius:10px;padding:10px 15px;background:#ffffff15;border:1px solid #ffffff24;font-weight:750}.play:hover{background:#ffffff25}.soon{opacity:.82}.soon .play{color:#d5d8ec}
+.about{margin:54px 0 35px;padding:28px;border:1px solid #ffffff16;background:#ffffff08;border-radius:22px;text-align:center}.about h2{margin:0 0 8px}.about p{margin:0 auto;max-width:650px;color:var(--muted);line-height:1.65}
+footer{border-top:1px solid #ffffff16;padding:22px 0;color:#aab2d8;font-size:.86rem;text-align:center}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}nav{gap:16px;flex-wrap:wrap}.hero{padding:55px 0 42px}h1{letter-spacing:-1px}.games{grid-template-columns:1fr}.game{min-height:210px}.section-head{align-items:flex-start;flex-direction:column}.stars{letter-spacing:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">🌈 <span>GameGalaxy</span></a>
+  <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#about">About</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">✨ YOUR NEXT ADVENTURE STARTS HERE</div>
+  <h1>Play beyond <span class="rainbow">the stars.</span></h1>
+  <p>Welcome to GameGalaxy — a colourful little universe made for big fun. Pick a game, jump in, and see how far your adventure takes you!</p>
+  <a class="primary" href="#games">Explore games&nbsp; ↓</a>
+  <div class="stars" aria-hidden="true">✦ · ✧ · ✦</div>
+</section>
+<section id="games">
+  <div class="section-head"><h2>🚀 Choose your adventure</h2><p>More games are on the way!</p></div>
+  <div class="games">
+    <article class="game">
+      <div class="art" aria-hidden="true">🛸</div>
+      <h3>Star Collector</h3>
+      <p>Fly through space, collect shining stars, and dodge the asteroids.</p>
+      <a class="play" href="space-adventure.html">▶ Play now</a>
+    </article>
+    <article class="game soon">
+      <div class="art" aria-hidden="true">🧩</div>
+      <h3>Puzzle Planet</h3>
+      <p>A brain-teasing adventure is being prepared for launch.</p>
+      <span class="play">Coming soon</span>
+    </article>
+    <article class="game soon">
+      <div class="art" aria-hidden="true">🏎️</div>
+      <h3>Galaxy Racers</h3>
+      <p>Get ready to race across colourful worlds.</p>
+      <span class="play">Coming soon</span>
+    </article>
+  </div>
+</section>
+<section class="about" id="about">
+  <h2>🌟 A universe of play</h2>
+  <p>GameGalaxy is a growing collection of simple browser games. This is just the beginning — explore, have fun, and check back as new adventures arrive.</p>
+</section>
+</main>
+<footer>© 2026 GameGalaxy · Made for fun among the stars ✨</footer>
+</div>
+</body>
+</html>
