@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Planet | GameGalaxy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg,#eee4ff,#dff5ff,#ffe5f2);
+  min-height: 100vh;
+  color: #30234e;
+  padding: 20px;
+  text-align: center;
+}
+
+header {
+  padding: 15px;
+}
+
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #7047eb;
+}
+
+.logo span { color: #ff62a5; }
+
+.back {
+  display: inline-block;
+  margin-top: 15px;
+  color: #7047eb;
+  font-weight: 900;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 25px;
+  padding: 25px 18px;
+  box-shadow: 0 15px 45px #7047eb20;
+}
+
+h1 {
+  font-family: 'Fredoka', sans-serif;
+  color: #7047eb;
+  font-size: 38px;
+}
+
+.subtitle {
+  color: #827991;
+  margin: 10px 0 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stat {
+  flex: 1;
+  background: #f2ebff;
+  border-radius: 14px;
+  padding: 12px 5px;
+}
+
+.stat strong {
+  display: block;
+  color: #7047eb;
+  font-size: 24px;
+}
+
+.stat span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  background: #e8ddff;
+  padding: 9px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 340px;
+  margin: 20px auto;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#9775ff,#7047eb);
+  color: white;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(26px,8vw,40px);
+  font-weight: 700;
+  box-shadow: 0 4px 0 #5130bd;
+  cursor: pointer;
+  transition: .15s;
+}
+
+.tile:active:not(:disabled) {
+  transform: scale(.94);
+}
+
+.tile:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.tile.empty {
+  background: #f8f5ff;
+  box-shadow: none;
+  cursor: default;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action {
+  border: none;
+  border-radius: 13px;
+  padding: 13px 20px;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.shuffle {
+  background: #ff62a5;
+  color: white;
+}
+
+.reset {
+  background: #55c9f5;
+  color: #24314b;
+}
+
+.message {
+  min-height: 50px;
+  margin-top: 18px;
+  color: #7047eb;
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.instructions {
+  text-align: left;
+  background: #fff6d9;
+  border-radius: 15px;
+  padding: 17px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.instructions h3 {
+  font-family: 'Fredoka', sans-serif;
+  margin-bottom: 5px;
+}
+
+footer {
+  color: #77728d;
+  font-size: 13px;
+  padding: 15px;
+}
+
+@media(max-width:400px) {
+  .container { padding: 20px 12px; }
+  h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌈 Game<span>Galaxy</span></div>
+  <a class="back" href="index.html">← Back to Homepage</a>
+</header>
+
+<main class="container">
+
+  <h1>🧩 Puzzle Planet</h1>
+  <p class="subtitle">Move the tiles and solve the puzzle!</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="moves">0</strong>
+      <span>MOVES</span>
+    </div>
+    <div class="stat">
+      <strong id="best">--</strong>
+      <span>BEST SCORE</span>
+    </div>
+  </div>
+
+  <div class="board" id="board" aria-label="Sliding number puzzle"></div>
+
+  <div class="message" id="message" aria-live="polite">
+    Ready for a space challenge? 🚀
+  </div>
+
+  <div class="controls">
+    <button class="action shuffle" id="shuffle">🔀 Shuffle</button>
+    <button class="action reset" id="reset">🔄 New Game</button>
+  </div>
+
+  <div class="instructions">
+    <h3>🎮 How to Play</h3>
+    1. Tap a number next to the empty space.<br>
+    2. The number moves into the empty space.<br>
+    3. Arrange the numbers from 1 to 8.<br>
+    4. Complete the puzzle to win! 🏆
+  </div>
+
+</main>
+
+<footer>
+  Made with 💖 by GameGalaxy
+</footer>
+
+<script>
+const boardElement = document.getElementById("board");
+const movesElement = document.getElementById("moves");
+const bestElement = document.getElementById("best");
+const messageElement = document.getElementById("message");
+
+const solved = [1,2,3,4,5,6,7,8,0];
+
+let tiles = [...solved];
+let moves = 0;
+let finished = false;
+let best = null;
+
+function isSolved() {
+  return tiles.every((value,index) => value === solved[index]);
+}
+
+function render() {
+  boardElement.innerHTML = "";
+
+  tiles.forEach((number,index) => {
+    const button = document.createElement("button");
+
+    button.className = number === 0 ? "tile empty" : "tile";
+    button.textContent = number === 0 ? "" : number;
+    button.setAttribute("aria-label",
+      number === 0 ? "Empty space" : "Move tile " + number);
+
+    button.disabled = number === 0 || finished;
+
+    button.addEventListener("click", () => moveTile(index));
+
+    boardElement.appendChild(button);
+  });
+
+  movesElement.textContent = moves;
+  bestElement.textContent = best === null ? "--" : best;
+}
+
+function canMove(index) {
+  const empty = tiles.indexOf(0);
+
+  const row = Math.floor(index / 3);
+  const col = index % 3;
+  const emptyRow = Math.floor(empty / 3);
+  const emptyCol = empty % 3;
+
+  return Math.abs(row-emptyRow) + Math.abs(col-emptyCol) === 1;
+}
+
+function moveTile(index) {
+  if (finished || !canMove(index)) return;
+
+  const empty = tiles.indexOf(0);
+
+  [tiles[index],tiles[empty]] =
+    [tiles[empty],tiles[index]];
+
+  moves++;
+
+  if (isSolved()) {
+    finished = true;
+
+    if (best === null || moves < best) {
+      best = moves;
+    }
+
+    messageElement.textContent =
+      "🏆 Amazing! You solved Puzzle Planet!";
+
+  } else {
+    messageElement.textContent = "✨ Great move! Keep going!";
+  }
+
+  render();
+}
+
+function shuffle() {
+  tiles = [...solved];
+
+  let previousEmpty = -1;
+
+  // Legal moves guarantee a solvable puzzle.
+  for (let i = 0; i < 150; i++) {
+    const empty = tiles.indexOf(0);
+
+    let options = [];
+
+    for (let j = 0; j < 9; j++) {
+      if (canMove(j) && j !== previousEmpty) {
+        options.push(j);
+      }
+    }
+
+    if (options.length === 0) continue;
+
+    const choice =
+      options[Math.floor(Math.random()*options.length)];
+
+    [tiles[empty],tiles[choice]] =
+      [tiles[choice],tiles[empty]];
+
+    previousEmpty = empty;
+  }
+
+  moves = 0;
+  finished = false;
+
+  messageElement.textContent =
+    "🚀 Puzzle shuffled! Start playing!";
+
+  render();
+}
+
+function newGame() {
+  shuffle();
+}
+
+document.getElementById("shuffle").addEventListener("click",shuffle);
+document.getElementById("reset").addEventListener("click",newGame);
+
+render();
+shuffle();
+</script>
+
+</body>
+</html>
