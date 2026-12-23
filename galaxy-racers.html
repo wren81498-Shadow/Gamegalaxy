@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Racers 🏎️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(160deg,#10052c,#29105b,#080b27);
+}
+h1 { color: #ffe45e; margin: 18px 0 5px; }
+p { color: #d8caff; }
+.game {
+  width: min(94%, 420px);
+  margin: auto;
+}
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: #281657;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+canvas {
+  width: 100%;
+  background: #10152b;
+  border: 3px solid #a66bff;
+  border-radius: 14px;
+  display: block;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 22px;
+  margin: 8px 4px;
+  font-size: 17px;
+  font-weight: bold;
+  color: white;
+  background: #a044ff;
+  cursor: pointer;
+}
+.controls button {
+  width: 42%;
+  background: #e83eaa;
+  font-size: 25px;
+}
+a { color: #ffe45e; }
+</style>
+</head>
+<body>
+
+<h1>🏎️ GALAXY RACERS</h1>
+<p>Dodge asteroids and collect stars!</p>
+
+<div class="game">
+  <div class="stats">
+    <span>⭐ Score: <b id="score">0</b></span>
+    <span>🏆 Best: <b id="best">0</b></span>
+  </div>
+
+  <canvas id="game" width="360" height="540"></canvas>
+
+  <button onclick="startGame()">▶ Start / Restart</button>
+
+  <div class="controls">
+    <button id="left">⬅️</button>
+    <button id="right">➡️</button>
+  </div>
+
+  <p>Use arrow keys or the buttons to drive!</p>
+  <a href="index.html">🏠 Back to GameGalaxy</a>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let player, objects, score, running, frame, best;
+best = Number(localStorage.getItem("galaxyBest") || 0);
+document.getElementById("best").textContent = best;
+
+let left = false, right = false;
+
+function reset() {
+  player = { x: 155, y: 450, w: 48, h: 65 };
+  objects = [];
+  score = 0;
+  frame = 0;
+  running = true;
+  document.getElementById("score").textContent = 0;
+  requestAnimationFrame(loop);
+}
+
+function startGame() {
+  reset();
+}
+
+function drawCar(x,y) {
+  ctx.fillStyle = "#25eaff";
+  ctx.fillRect(x+7,y+8,34,50);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x+13,y+14,22,15);
+  ctx.fillStyle = "#ff4d9d";
+  ctx.fillRect(x+12,y+42,24,10);
+  ctx.fillStyle = "#111";
+  ctx.fillRect(x,y+15,8,16);
+  ctx.fillRect(x+40,y+15,8,16);
+  ctx.fillRect(x,y+43,8,16);
+  ctx.fillRect(x+40,y+43,8,16);
+}
+
+function loop() {
+  if (!running) return;
+
+  frame++;
+  ctx.clearRect(0,0,360,540);
+
+  // Road
+  ctx.fillStyle = "#24213d";
+  ctx.fillRect(45,0,270,540);
+
+  // Road borders
+  ctx.fillStyle = "#a66bff";
+  ctx.fillRect(45,0,5,540);
+  ctx.fillRect(310,0,5,540);
+
+  // Moving road lines
+  ctx.fillStyle = "#ddd";
+  for(let i=0;i<9;i++) {
+    let y = (i*80 + frame*5)%600;
+    ctx.fillRect(177,y,6,35);
+  }
+
+  // Player movement
+  if(left) player.x -= 5;
+  if(right) player.x += 5;
+  player.x = Math.max(52,Math.min(260,player.x));
+
+  // Spawn objects
+  if(frame%45===0) {
+    objects.push({
+      x: 60+Math.random()*240,
+      y: -30,
+      star: Math.random() < 0.45
+    });
+  }
+
+  for(let o of objects) {
+    o.y += 4 + Math.min(score/100,4);
+
+    ctx.font = "28px Arial";
+    ctx.fillText(o.star ? "⭐" : "☄️",o.x,o.y);
+
+    if(
+      o.x < player.x+48 &&
+      o.x+25 > player.x &&
+      o.y < player.y+65 &&
+      o.y+25 > player.y
+    ) {
+      if(o.star) {
+        score += 10;
+        o.y = 1000;
+      } else {
+        running = false;
+        finish();
+        return;
+      }
+    }
+  }
+
+  objects = objects.filter(o=>o.y<570);
+
+  drawCar(player.x,player.y);
+
+  document.getElementById("score").textContent = score;
+  requestAnimationFrame(loop);
+}
+
+function finish() {
+  if(score>best) {
+    best=score;
+    localStorage.setItem("galaxyBest",best);
+    document.getElementById("best").textContent=best;
+  }
+  ctx.fillStyle="rgba(0,0,0,.8)";
+  ctx.fillRect(35,200,290,130);
+  ctx.fillStyle="#ffe45e";
+  ctx.textAlign="center";
+  ctx.font="bold 27px Arial";
+  ctx.fillText("RACE OVER!",180,245);
+  ctx.font="18px Arial";
+  ctx.fillText("Your score: "+score,180,280);
+  ctx.textAlign="left";
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft") left=true;
+  if(e.key==="ArrowRight") right=true;
+});
+document.addEventListener("keyup",e=>{
+  if(e.key==="ArrowLeft") left=false;
+  if(e.key==="ArrowRight") right=false;
+});
+
+function control(id,direction) {
+  const btn=document.getElementById(id);
+  btn.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    direction(true);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(event=>{
+    btn.addEventListener(event,()=>direction(false));
+  });
+}
+control("left",v=>left=v);
+control("right",v=>right=v);
+
+ctx.fillStyle="#ffe45e";
+ctx.textAlign="center";
+ctx.font="bold 25px Arial";
+ctx.fillText("READY TO RACE?",180,245);
+ctx.font="17px Arial";
+ctx.fillText("Tap Start to begin!",180,280);
+</script>
+</body>
+</html>
