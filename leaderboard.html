@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameGalaxy - Leaderboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#10002b,#240046,#3c096c);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+  padding: 25px 15px;
+}
+h1 { color: #ffd60a; font-size: 34px; }
+.subtitle { color: #ddd; }
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  padding: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+th, td {
+  padding: 15px 8px;
+  border-bottom: 1px solid #ffffff25;
+}
+th { color: #ffd60a; }
+tr:first-child td { color: #ffd60a; font-weight: bold; }
+tr:nth-child(2) td { color: #ddd; }
+tr:nth-child(3) td { color: #ffadad; }
+.home {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border-radius: 25px;
+  background: #ff4dbe;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.note { color: #ccc; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>🏆 Galaxy Leaderboard</h1>
+<p class="subtitle">The champions of GameGalaxy!</p>
+
+<div class="container">
+  <h2>🌟 Top Players 🌟</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>🥇 1</td><td>StarMaster</td><td>9800</td></tr>
+      <tr><td>🥈 2</td><td>GalaxyKing</td><td>8500</td></tr>
+      <tr><td>🥉 3</td><td>SpaceHero</td><td>7200</td></tr>
+      <tr><td>4</td><td>RocketPro</td><td>6500</td></tr>
+      <tr><td>5</td><td>MoonRider</td><td>5900</td></tr>
+    </tbody>
+  </table>
+  <p class="note">These are example scores for now.</p>
+</div>
+
+<a class="home" href="index.html">🏠 Back to GameGalaxy</a>
+
+</body>
+</html>
