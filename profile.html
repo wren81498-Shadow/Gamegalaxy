@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameGalaxy - Player Profile</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, #160044, #351078, #092c65);
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 25px;
+  background: #ffffff18;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+}
+h1 { color: #ffd75e; }
+.avatar { font-size: 65px; margin: 10px; }
+input, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  background: #ff4dbe;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin: 20px 0;
+}
+.stat {
+  flex: 1;
+  padding: 15px 5px;
+  background: #ffffff20;
+  border-radius: 12px;
+}
+.achievement {
+  background: #ffffff20;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+a { color: #ffd75e; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>👤 Player Profile</h1>
+  <div class="avatar" id="avatar">🚀</div>
+
+  <h2 id="displayName">Galaxy Player</h2>
+
+  <label>Player Name</label>
+  <input id="playerName" maxlength="20" placeholder="Enter your player name">
+
+  <label>Choose Your Avatar</label>
+  <select id="avatarChoice">
+    <option value="🚀">🚀 Rocket</option>
+    <option value="👽">👽 Alien</option>
+    <option value="🦄">🦄 Unicorn</option>
+    <option value="🐉">🐉 Dragon</option>
+    <option value="🤖">🤖 Robot</option>
+    <option value="⭐">⭐ Star</option>
+  </select>
+
+  <label>Favourite Game</label>
+  <select id="favoriteGame">
+    <option>Star Collector</option>
+    <option>Puzzle Planet</option>
+    <option>Galaxy Racers</option>
+  </select>
+
+  <button onclick="saveProfile()">💾 Save Profile</button>
+
+  <h2>📊 Gaming Stats</h2>
+  <div class="stats">
+    <div class="stat">
+      <h2>3</h2>
+      <p>Games</p>
+    </div>
+    <div class="stat">
+      <h2>⭐</h2>
+      <p>Explorer</p>
+    </div>
+  </div>
+
+  <h2>🏆 Achievements</h2>
+  <div class="achievement">🚀 Space Explorer</div>
+  <div class="achievement">🧩 Puzzle Beginner</div>
+  <div class="achievement">🌌 Galaxy Fan</div>
+
+  <p><a href="index.html">🏠 Back to Home</a></p>
+</div>
+
+<script>
+function saveProfile() {
+  const name = document.getElementById("playerName").value.trim();
+  const avatar = document.getElementById("avatarChoice").value;
+  const game = document.getElementById("favoriteGame").value;
+
+  if (!name) {
+    alert("Please enter your player name!");
+    return;
+  }
+
+  localStorage.setItem("ggName", name);
+  localStorage.setItem("ggAvatar", avatar);
+  localStorage.setItem("ggGame", game);
+
+  showProfile();
+  alert("Profile saved! 🎉");
+}
+
+function showProfile() {
+  const name = localStorage.getItem("ggName");
+  const avatar = localStorage.getItem("ggAvatar");
+  const game = localStorage.getItem("ggGame");
+
+  if (name) {
+    document.getElementById("displayName").textContent = name;
+    document.getElementById("playerName").value = name;
+  }
+  if (avatar) {
+    document.getElementById("avatar").textContent = avatar;
+    document.getElementById("avatarChoice").value = avatar;
+  }
+  if (game) {
+    document.getElementById("favoriteGame").value = game;
+  }
+}
+
+showProfile();
+</script>
+
+</body>
+</html>
